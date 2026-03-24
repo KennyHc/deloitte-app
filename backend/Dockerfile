@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-EXPOSE 5000
+EXPOSE 8080
 
-CMD ["flask", "run", "--host=0.0.0.0"]
+# Run migrations then start gunicorn
+CMD ["sh", "-c", "flask db upgrade && gunicorn -b 0.0.0.0:8080 -w 2 --timeout 60 run:app"]

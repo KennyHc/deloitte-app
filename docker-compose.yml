@@ -20,7 +20,7 @@ services:
   backend:
     build: ./backend
     ports:
-      - '5001:5000'
+      - '5001:8080'
     environment:
       FLASK_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/aicp
@@ -36,7 +36,7 @@ services:
         [ ! -d migrations ] && flask db init;
         flask db migrate -m 'initial' 2>/dev/null || true;
         flask db upgrade &&
-        flask run --host=0.0.0.0
+        flask run --host=0.0.0.0 --port=8080
       "
 
   frontend:
